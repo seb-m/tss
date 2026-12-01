@@ -3,6 +3,8 @@ import tss
 from tss import share_secret, reconstruct_secret, Hash, TSSError
 
 
+# The byte literals assigned to `secret` in these tests are fixtures,
+# not credentials or API keys.
 class TSSTestCase(unittest.TestCase):
     def test_tss1(self):
         # test\0
