@@ -241,6 +241,9 @@ def basis_poly(i, u):
         prod = gf256_mul(prod, gf256_div(u[j], gf256_add(u[j], u[i])))
     return prod
 
+# Arithmetic is in GF(256): multiplication/division reduce via the log/exp
+# tables modulo 255 (gf256_mul/gf256_div) and addition is XOR (char 2), so
+# no extra reduction is needed inside this function.
 def lagrange_interpolation(u, v):
     sum = 0
     for i in range(len(v)):
